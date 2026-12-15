@@ -45,6 +45,7 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
 .nav-tools{display:flex;align-items:center;gap:22px}
 .contact-link{display:inline-flex;align-items:center;justify-content:center;padding:7px 17px;border:1px solid #60726c;border-radius:3px;font-size:.89rem;line-height:1.35;transition:border-color .18s,background .18s}
 .contact-link:hover{background:#1f302d;border-color:var(--mint)}
+.contact-link .icon{display:none}
 .menu-toggle{display:inline-flex;color:var(--mint);background:none;border:0;padding:10px}
 .menu-toggle .icon{width:22px;height:22px}
 
@@ -127,7 +128,7 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
 .text-link:hover,.inline-link:hover{color:#10614e;border-color:#10614e}
 .text-link .icon{width:15px;height:15px}
 .short-link-label{display:none}
-.research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(17px,1.8vw,32px)}
+.research-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(17px,1.8vw,32px)}
 .research-card{min-width:0}
 .research-card>a{display:block}
 .research-img{aspect-ratio:1.82;overflow:hidden;background:#182b2a;border-radius:3px}
@@ -201,23 +202,29 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
 .paper-title p{font-size:.875rem;color:#5c695f;margin-top:3px}
 .code-link{color:#425649;padding:7px 1px}
 .code-link:hover{color:#116749;text-decoration:underline;text-underline-offset:4px}
-.scholar-link{margin-top:22px}
+.scholar-links{display:flex;align-items:center;gap:9px 22px;flex-wrap:wrap;margin-top:22px}
+.scholar-links>span{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted)}
+.scholar-links a{font-weight:500}
 
 .footer{background:var(--night);color:#edf4ef;padding:clamp(45px,5vw,75px) 0 31px}
-.footer-contact,.footer-base{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.footer-contact{display:grid;grid-template-columns:1.15fr 2fr;gap:clamp(30px,5vw,78px);align-items:center}
+.faculty-contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.faculty-contact{display:flex;align-items:flex-start;flex-direction:column;gap:11px}
+.faculty-contact h3{font-size:clamp(1.3rem,1.7vw,1.65rem);letter-spacing:-.025em;font-weight:500;line-height:1.25}
+.contact-scholar,.external-links a{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;color:#deebdb}
+.contact-scholar:hover,.external-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.contact-scholar .icon,.external-links .icon{width:.9em;height:.9em}
 .footer .eyebrow{color:var(--mint)}
 .footer-contact h2{margin:13px 0 13px}
 .footer-contact p:not(.eyebrow){font-size:1rem;color:#b6c5bb;max-width:51ch}
-.email-link{display:inline-flex;align-items:center;gap:12px;color:var(--mint);border-bottom:1px solid #536e61;padding-bottom:5px;font-size:clamp(1.08rem,1.9vw,1.7rem);letter-spacing:-.026em;overflow-wrap:anywhere}
+.email-link{display:inline-flex;align-items:center;gap:9px;max-width:100%;color:var(--mint);border-bottom:1px solid #536e61;padding-bottom:4px;font-size:clamp(1.06rem,1.4vw,1.36rem);letter-spacing:-.015em;overflow-wrap:anywhere}
 .email-link:hover{color:white;border-color:var(--mint)}
 .email-link .icon{width:.9em}
-.footer-base{margin-top:46px;border-top:1px solid #2f4039;padding-top:26px;align-items:flex-end}
+.footer-base{display:flex;justify-content:space-between;gap:32px;margin-top:46px;border-top:1px solid #2f4039;padding-top:26px;align-items:flex-end}
 .brand-footer{font-size:1.04rem}
 .brand-footer .brand-mark{width:32px;height:30px}
 .footer-base p{font-size:.86rem;color:#a7b6ac;line-height:1.6;margin:8px 0 0 44px}
 .external-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-.external-links a{font-size:.9rem;color:#c7d6cb}
-.external-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
 
 .detail-hero{padding:25px 0 45px}
 .breadcrumbs{display:flex;align-items:center;gap:12px;color:#acbfb3;font-size:.86rem;margin-bottom:30px}
@@ -245,6 +252,11 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
 .other-directions a{border-bottom:1px solid #789182;font-size:1rem}
 
 @media(max-width:1050px) {
+  .research-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .research-card p{max-width:none}
+  .card-heading h3{font-size:clamp(1.32rem,2.6vw,1.65rem)}
+  .footer-contact{grid-template-columns:1fr;gap:29px}
+  .footer-contact p:not(.eyebrow){max-width:none}
   .topbar-inner{gap:23px}.main-nav{gap:17px}.nav-tools{gap:14px}
   .brand{font-size:1.07rem;gap:9px}.brand-mark{width:33px}
   .hero h1{font-size:clamp(4.35rem,7.8vw,5.45rem)}
@@ -272,12 +284,17 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
   .explorer-head{align-items:flex-start;flex-direction:column}.question-art{aspect-ratio:2.25}
   .vision-grid{gap:35px}
   .work-item{grid-template-columns:100px 1fr 1fr;gap:9px 20px}
+  .other-directions>.wrap{flex-direction:column;align-items:flex-start;gap:15px}
+  .other-directions>.wrap>div{flex-wrap:wrap;gap:12px 21px}
 }
 @media(min-width:801px){.menu-toggle{display:none!important}}
 @media(max-width:660px) {
   :root{--header:62px}
   .brand{font-size:1.025rem;gap:8px}.brand-mark{width:31px;height:31px}
-  .nav-tools{gap:12px}.menu-toggle{padding:8px 0 8px 5px}.contact-link{display:none}
+  .nav-tools{gap:8px}.menu-toggle{padding:9px 0 9px 6px}
+  .contact-link{padding:9px;border:0}
+  .contact-link span{display:none}
+  .contact-link .icon{display:block;width:21px;height:21px}
   .main-nav{max-width:100%;gap:12px 21px;padding-top:2px}
   .hero-layout{grid-template-columns:1fr;gap:18px;padding-block:32px 23px}
   .hero-copy{padding:0}
@@ -311,7 +328,10 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
   .paper-list li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:15px 0}
   .paper-list .venue{grid-row:1;grid-column:1}.paper-title{grid-row:2;grid-column:1}.paper-list .code-link{grid-row:1/3;grid-column:2}
   .code-link span{display:none}.paper-filters button{padding:5px 9px}
-  .footer-contact,.footer-base{align-items:flex-start;flex-direction:column;gap:22px}
+  .scholar-links>span{flex-basis:100%}
+  .faculty-contacts{grid-template-columns:1fr;gap:23px}
+  .faculty-contact{gap:7px;padding-top:21px;border-top:1px solid #527055}
+  .footer-base{align-items:flex-start;flex-direction:column;gap:22px}
   .footer-base{margin-top:29px}.external-links{gap:19px}
   .footer-contact h2{margin-block:10px}
   .detail-hero{padding:17px 0 24px}.breadcrumbs{margin-bottom:22px}
@@ -325,7 +345,9 @@ svg.icon{width:1.05em;height:1.05em;flex:none}
 }
 @media(max-width:367px) {
   :root{--gutter:16px}
-  .brand-mark{width:27px}.brand{font-size:.94rem}
+  .topbar-inner{gap:6px}.nav-tools{gap:2px}
+  .brand{font-size:.88rem;gap:5px}
+  .brand .brand-glyph{width:30px}
   .section-head .text-link{font-size:.79rem}
 }
 @media(prefers-reduced-motion:reduce) {

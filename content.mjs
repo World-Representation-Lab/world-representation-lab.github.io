@@ -2,28 +2,30 @@ export const lab = {
   name: "World Representation Lab",
   institution: "Shanghai University of Finance and Economics",
   school: "School of Computing and Artificial Intelligence",
-  email: "xiaochenghao@sufe.edu.cn",
-  github: "https://github.com/World-Representation-Lab",
-  scholar: "https://scholar.google.com/citations?user=1GtWLmIAAAAJ",
-  profile: "https://scai.sufe.edu.cn/xch/main.htm"
+  github: "https://github.com/World-Representation-Lab"
 };
 
 // Each group accepts any number of people. Photos are relative to the assets directory.
-// For each person, set name, title, and an optional photo and profile URL.
+// Faculty email and Scholar links also appear in Contact and Publications.
 export const members = {
-  faculty: [{
-    name: "Chenghao Xiao",
-    title: "Founder & PI\nAssistant Professor",
-    photo: "members/chenghao-xiao.webp",
-    url: lab.profile
-  },
-  {
-    name: "Yijie Li",
-    title: "PI\nAssistant Professor",
-    photo: "members/yijie-li.jpg",
-    url: "https://cs-liyj.github.io/"
-  }
-],
+  faculty: [
+    {
+      name: "Chenghao Xiao",
+      title: "Founder & PI\nAssistant Professor",
+      photo: "members/chenghao-xiao.webp",
+      url: "https://scai.sufe.edu.cn/xch/main.htm",
+      email: "xiaochenghao@sufe.edu.cn",
+      scholar: "https://scholar.google.com/citations?user=1GtWLmIAAAAJ"
+    },
+    {
+      name: "Yijie Li",
+      title: "PI\nAssistant Professor",
+      photo: "members/yijie-li.jpg",
+      url: "https://cs-liyj.github.io/",
+      email: "liyijie@sufe.edu.cn",
+      scholar: "https://scholar.google.com/citations?user=NBMaRwoAAAAJ"
+    }
+  ],
   students: [  {
     name: "Zipeng Hou",
     title: "Masters Student\nSUFE",
@@ -101,6 +103,25 @@ export const papers = {
     paper: "https://arxiv.org/abs/2504.10471",
     code: "https://github.com/embeddings-benchmark/mteb",
     note: "MIEB tests how well image representations transfer across 130 tasks in 38 languages, from image retrieval to clustering."
+  },
+  // Show these papers on the research page only.
+  matrix: {
+    selected: false,
+    title: "A Single-Chain Analog Backscatter Tag for Multi-Sensor Multiplexing",
+    credit: "Yijie Li et al.",
+    venue: "SenSys", year: 2026,
+    paper: "https://doi.org/10.1145/3774906.3802756",
+    project: "https://github.com/cs-liyj/MATRIX",
+    note: "Matrix combines simultaneous readings from up to five sensors on one low-power tag. A receiver recovers each reading from the radio waves the tag reflects."
+  },
+  mudis: {
+    selected: false,
+    title: "MuDiS: An Audio-independent, Wide-angle, and Leak-free Multi-directional Speaker",
+    credit: "Yijie Li et al.",
+    venue: "MobiCom", year: 2024,
+    paper: "https://doi.org/10.1145/3636534.3649360",
+    project: "https://acousticmudis.github.io/",
+    note: "MuDiS uses ultrasound to direct different sounds toward individual listeners. Two people in the same room can hear different audio from a single speaker."
   }
 };
 
@@ -168,5 +189,17 @@ export const directions = [
     approach: "A keyword index and a dense retriever can return different evidence for the same query. We study how an agent uses that feedback to reformulate a question and how well a learned search strategy transfers to an unfamiliar retriever.",
     next: "In automated research, we ask a related question about data. After changing a training example, can an agent anticipate the effect and use the outcome to plan its next experiment?",
     works: ["env", "adb"]
+  },
+  {
+    slug: "sensing-and-interaction",
+    image: "sensing-study.webp",
+    color: "green",
+    title: "Sensing & interaction",
+    alt: "Illustration of a wireless sensor with a fine copper coil on a green leaf.",
+    summary: "How can sound and wireless sensors help a model detect changes that are hard to see?",
+    question: "Can a model tell that the soil is drying before a plant starts to wilt?",
+    approach: "Yijie Li designs mobile systems that use sound, light, and radio waves to sense the environment and interact with people. His work includes a speaker that delivers different audio to listeners in the same room and a wireless tag that reads several sensors at once.",
+    next: "In a plant study, the tag tracked light, temperature, soil moisture, and water level. Pairing these readings with time-lapse video would let us test how much a video embedding reveals about soil moisture. Would that estimate still hold if we changed the lighting?",
+    works: ["matrix", "mudis"]
   }
 ];

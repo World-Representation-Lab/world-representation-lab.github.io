@@ -10,7 +10,7 @@ function setMenu(open) {
 }
 menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
 document.addEventListener("click", event => {
-  if (event.target.closest("#site-nav a") || !event.target.closest(".topbar")) setMenu(false);
+  if (event.target.closest(".topbar a") || !event.target.closest(".topbar")) setMenu(false);
 });
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && menu.classList.contains("is-open")) {

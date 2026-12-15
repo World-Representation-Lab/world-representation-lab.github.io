@@ -17,6 +17,7 @@ const icons = {
   book: '<path d="M5 3h12a2 2 0 0 1 2 2v15H6a3 3 0 0 1-3-3V6a3 3 0 0 1 2-3Zm-2 14a3 3 0 0 1 3-3h13"/><path d="M8 7h7"/>',
   code: '<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16"/>',
   mail: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  external: '<path d="M5 19 19 5M6 5h13v13"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   page: '<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h7m-7 4h7"/>'
 };
@@ -38,17 +39,29 @@ function header(topic) {
   }).join("");
   return `<header class="topbar"><div class="wrap topbar-inner">${brand()}
     <nav id="site-nav" class="main-nav" aria-label="Main navigation">${links}</nav>
-    <div class="nav-tools"><a class="contact-link" href="/#contact">Contact</a>
+    <div class="nav-tools"><a class="contact-link" href="#contact" aria-label="Contact">${icon("mail")}<span>Contact</span></a>
       <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu" hidden>${icon("menu")}</button></div>
     </div></header>`;
 }
 function footer() {
+  const contacts = members.faculty.filter(person => person.email).map(person => {
+    const name = esc(memberField(person.name));
+    const email = esc(person.email);
+    const scholar = person.scholar
+      ? `<a class="contact-scholar" href="${esc(person.scholar)}" aria-label="Google Scholar for ${name}">Google Scholar${icon("external")}</a>`
+      : "";
+    return `<div class="faculty-contact">
+      <h3>${name}</h3>
+      <a class="email-link" href="mailto:${email}">${icon("mail")}<span>${email}</span></a>
+      ${scholar}
+    </div>`;
+  }).join("");
   return `<footer id="contact" class="footer"><div class="wrap">
     <div class="footer-contact"><div><p class="eyebrow">Contact</p>
-    <h2>Get in touch.</h2><p>For research collaborations or inquiries about joining the group, write to Chenghao Xiao.</p></div>
-    <a class="email-link" href="mailto:${lab.email}">${icon("mail")}<span>${lab.email}</span></a></div>
+    <h2>Get in touch.</h2><p>Interested in joining the lab or collaborating on a project? Email either of us.</p></div>
+    <div class="faculty-contacts">${contacts}</div></div>
     <div class="footer-base"><div class="footer-identity">${brand(true)}<p>${lab.school}<br>${lab.institution}</p></div>
-    <div class="external-links"><a href="${lab.github}">GitHub</a><a href="${lab.scholar}">Google Scholar</a><a href="${lab.profile}">University profile</a></div></div>
+    <div class="external-links"><a href="${esc(lab.github)}">GitHub${icon("external")}</a></div></div>
   </div></footer>`;
 }
 function researchCard(topic) {
@@ -138,21 +151,35 @@ function directory() {
   }).join("");
   return `<section id="members" class="members-section light-region" aria-labelledby="members-heading"><div class="wrap"><div class="section-head"><h2 id="members-heading">Members</h2></div><div class="member-groups">${lists}</div></div></section>`;
 }
+function paperResource(paper, className) {
+  const [url, label, glyph] = paper.code
+    ? [paper.code, "Code", "code"]
+    : [paper.project, "Project", "external"];
+  if (!url) return "";
+  return `<a class="${className}" href="${esc(url)}" aria-label="${label} for ${esc(paper.title)}">${icon(glyph)}<span>${label}</span></a>`;
+}
 function publications() {
-  const rows = Object.values(papers).map(p=>`<li data-year="${p.year}"><div class="venue"><span>${esc(p.venue)}</span><span>${p.year}</span></div>
+  const selected = Object.values(papers).filter(p => p.selected !== false);
+  const rows = selected.map(p=>`<li data-year="${p.year}"><div class="venue"><span>${esc(p.venue)}</span><span>${p.year}</span></div>
     <div class="paper-title"><a href="${esc(p.paper)}" lang="en">${esc(p.title)}</a><p>${esc(p.credit)}</p></div>
-    <a class="code-link" href="${esc(p.code)}" aria-label="${esc("Code for "+p.title)}">${icon("code")}<span>Code</span></a></li>`).join("");
-  const years = [...new Set(Object.values(papers).map(p=>String(p.year)))].sort().reverse();
+    ${paperResource(p, "code-link")}</li>`).join("");
+  const years = [...new Set(selected.map(p=>String(p.year)))].sort().reverse();
+  const scholars = members.faculty.filter(person => person.scholar).map(person => {
+    const name = esc(memberField(person.name));
+    return `<a class="text-link" href="${esc(person.scholar)}" aria-label="${name} on Google Scholar">${name}${icon("external")}</a>`;
+  }).join("");
   return `<section id="publications" class="publications-section light-region" aria-labelledby="pub-heading"><div class="wrap">
     <div class="section-head"><h2 id="pub-heading">Selected publications</h2><div class="paper-filters" role="group" aria-label="Filter by publication year" hidden>
     ${["all",...years].map(year=>'<button type="button" data-year-filter="'+year+'" aria-pressed="'+(year==="all")+'">'+(year==="all"?"All":year)+'</button>').join("")}</div></div>
-    <ul class="paper-list">${rows}</ul><p class="sr-only" id="paper-count" role="status"></p><a class="text-link scholar-link" href="${lab.scholar}">${icon("book")}Full publication list on Google Scholar</a></div></section>`;
+    <ul class="paper-list">${rows}</ul><p class="sr-only" id="paper-count" role="status"></p>
+    ${scholars ? `<div class="scholar-links"><span>${icon("book")}Google Scholar profiles</span>${scholars}</div>` : ""}
+    </div></section>`;
 }
 function detail(topic) {
   const works = topic.works.map(key => {
     const p = papers[key];
     return `<article class="work-item"><p class="work-venue">${p.venue} · ${p.year}</p><h3><a lang="en" href="${esc(p.paper)}">${esc(p.title)}</a></h3><p>${esc(p.note)}</p><div class="work-links">
-    <a class="text-link" href="${esc(p.paper)}">${icon("page")}Paper</a><a class="text-link" href="${esc(p.code)}">${icon("code")}Code</a></div></article>`;
+    <a class="text-link" href="${esc(p.paper)}">${icon("page")}Paper</a>${paperResource(p, "text-link")}</div></article>`;
   }).join("");
   return `<section class="detail-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/#research">Research</a><span aria-hidden="true">/</span><span>${esc(topic.title)}</span></nav>
     <div class="detail-intro"><div><h1>${esc(topic.title)}</h1><p>${esc(topic.summary)}</p></div><img src="${asset(topic.image)}" width="1120" height="630" alt="${esc(topic.alt)}"></div></div></section>

@@ -44,7 +44,7 @@ export const members = {
   {
     name: "Rongxin Tang",
     title: "RA\nSUFE",
-    photo: "",
+    photo: "members/rongxin-tang.jpg",
   },
   {
     name: "Yuran Wang",
